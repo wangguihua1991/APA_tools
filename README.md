@@ -106,19 +106,19 @@ side by side.
 
 | Options | Meaning |
 |---|---|
-| `--sample_names` | Sample labels shown on the heatmaps. |
+| `--sample_names` | Sample labels, used on the heatmaps, as column names in `{prefix}.tsv` and in `{prefix}_{sample}.filtered.npy`. |
 | `--agg {mean,median,sum}` | Aggregation across pairs. |
-| `--central_source {tsv,pixel}`, `--central_stat`, `--central_size` | Central value shown on each heatmap (with `n=` pairs with data). `tsv` (default): `--central_stat` (mean/median/sum) of the TSV `central_value` of the pairs used, in the same log/scale space as the heatmap. `pixel`: mean of the central `--central_size` block of the aggregated heatmap (before smoothing). |
+| `--central_source {tsv,pixel}`, `--central_stat`, `--central_size` | Central value shown on each heatmap, together with the number of pairs used (n). `tsv` (default): `--central_stat` (mean/median/sum) of the TSV `central_value` of the pairs used, in the same log/scale space as the heatmap. `pixel`: mean of the central `--central_size` block of the aggregated heatmap. |
 | `--cross_filter_NA` | Remove pairs with NaN central value, or missing, in any sample (same pairs in all samples). |
 | `--cross_filter_low`, `--cross_abs_low X`, `--cross_low_valid N` | Keep pairs with central value ≥ X in at least N samples (optionally only among the `--cross_filter_low_on` samples). |
-| `--cross_filter_high`, `--cross_abs_high X`, `--cross_high_valid N` | Remove pairs with central value > X in at least N samples (optionally only among the `--cross_filter_high_on` samples), e.g. CNV/SV artifacts. |
+| `--cross_filter_high`, `--cross_abs_high X`, `--cross_high_valid N` | Remove pairs with central value > X in at least N samples (optionally only among the `--cross_filter_high_on` samples), e.g. SV artifacts. |
 | `--abs_low/--abs_high`, `--pct_low/--pct_high`, `--mad_high k` | Per-sample filters on the central value. |
-| `--log_before_agg` / `--log_after_agg`, `--pseudocount` | Log each snippet before averaging, or the average after. `--pseudocount` is added before the log: log(x + pseudocount), default 0 (zeros become NaN). Keep 0 for O/E so that O/E = 1 gives log = 0. |
+| `--log_before_agg` / `--log_after_agg`, `--pseudocount` | Log each snippet before averaging, or the average after. `--pseudocount` is added before the log: log(x + pseudocount), default 0. |
 | `--scale_factor_before_agg`, `--scale_factor_after_agg` | Multiply values before / after aggregation. |
 | `--color_scale {per_sample,global}`, `--vmin`, `--vmax`, `--color_center`, `--color` | Color scale: one range per sample (default) or one range for all samples (`global`); `--vmin/--vmax` fix one range for all. |
 | `--window N` | Show only ±N bins around the anchor (same unit as `APA_stack.py --window`, ≤ the stack's window). |
 | `--gaussian SIGMA` | NaN-safe Gaussian smoothing of the heatmap with this sigma, in bins (display only). |
-| `--label` | Colorbar label (default `count`); log/scale factors are added automatically. Describe transforms done in `APA_stack.py` here, e.g. `--label "O/E"`. |
+| `--label` | Colorbar label (default `count`); log/scale factors are added automatically. |
 
 ---
 
@@ -149,8 +149,7 @@ Plots the contact submatrix of each anchor pair without aggregation.
 | Options | Meaning |
 |---|---|
 | `--sample_names` | Sample labels shown in the plot. |
-| `--color_scale global` | One range for all snippets and samples, one colorbar (default; strength comparable everywhere). `--vmin/--vmax` fix the range; `--color` sets the colormap, `--color_center` the center of a diverging colormap. |
-| `--color_scale per_row` | Each row (anchor pair) gets its own range and colorbar, shared by the samples in that row: compare samples within a row, not across rows. |
+| `--color_scale {global,per_row}`, `--vmin`, `--vmax`, `--color_center`, `--color` | Color scale: one range for all snippets and samples (`global`, default) or one range per row, shared by the samples in that row (`per_row`); `--vmin/--vmax` fix one range for all. |
 | `--scale_factor`, `--log`, `--pseudocount` | Transform each snippet (scale, then log). |
 | `--cross_filter_NA`, `--cross_filter_low` (`--cross_abs_low`, `--cross_low_valid`, `--cross_filter_low_on`), `--cross_filter_high` (`--cross_abs_high`, `--cross_high_valid`, `--cross_filter_high_on`), `--abs_low/--abs_high`, `--pct_low/--pct_high`, `--mad_high` | Same cross-sample and per-sample filters as `APA_pileup.py`. |
 | `--chroms`, `--chrom_order` | Chromosomes to include, and their order. Without `--chrom_order`, chromosomes are ordered naturally (1…22, X, Y, M, other contigs) with or without "chr". |
@@ -175,10 +174,10 @@ Generates all left × right anchor pairs, which will be used for `APA_stack.py -
 |---|---|
 | `{prefix}.inter_chr.bedpe` | Anchors on different chromosomes. |
 | `{prefix}.intra_TAD.bedpe` | Intra-chromosome, both anchors fully inside the same TAD. |
-| `{prefix}.inter_TAD.bedpe` | Intra-chromosome, different TADs, or at least one anchor not fully inside a TAD (the log reports how many). |
+| `{prefix}.inter_TAD.bedpe` | Intra-chromosome, different TADs, or at least one anchor not fully inside a TAD. |
 
 | Options | Meaning |
 |---|---|
 | `--min_dist BP` | Remove intra-chromosome pairs with anchor midpoints closer than this (default 20000 bp). |
-| `--keep_temp`, `--temp_dir` | Also write the intermediate files (all pairs, intra-chromosomal, after `--min_dist`), by default next to the outputs. |
+| `--keep_temp`, `--temp_dir` | Also write the intermediate files. |
 
