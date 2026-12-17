@@ -78,7 +78,7 @@ computes the pair's central value.
 | `--diagonal N` | Mask pixels within N bins of the main diagonal. |
 | `--OE`, `--cis_expect`, `--trans_expect`, `--cis_expect_col`, `--trans_expect_col`, `--pseudocount_O`, `--pseudocount_E` | Observed/expected using cooltools expected output. `--pseudocount_O` and `--pseudocount_E` are added to observed and expected: (O + pseudocount_O) / (E + pseudocount_E), default 0 for both. |
 | `--central_OE {mean,pooled}` | With `--OE`: central value as mean of per-pixel O/E (default) or pooled `sum(O)/sum(E)` (more robust for sparse pixels). |
-| `--log {log2,log10}`, `--pseudocount_log` | Log-transform snippets (and the central value) before saving. `--pseudocount_log` is added before the log: log(x + pseudocount_log), default 0. |
+| `--log {log2,log10}`, `--pseudocount_log` | Log-transform each snippet: log(x + pseudocount_log), default 0. The central value follows from the logged snippet (mean of the logged central pixels); with `--central_OE pooled` it is log(sum(O)/sum(E) + pseudocount_log). |
 | `--structural_variation`, `--sv_buffer KB` | SV junctions (`.bedpe`, e.g. breakpoints). A pair is excluded when anchor1 and anchor2 are within the buffer of the two sides of the same SV. Default buffer = window × bin size. |
 | `--matrix_loading {lazy,preload}` | `preload` loads the whole matrix into memory (size is printed; usually only for small matrices). |
 
